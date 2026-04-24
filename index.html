@@ -426,29 +426,6 @@
       line-height: 1.5;
     }
 
-    .cert-seal {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .cert-seal-ring {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      background: var(--navy);
-      border: 3px solid var(--gold);
-      box-shadow: 0 0 0 2px rgba(200,168,75,0.18), inset 0 0 20px rgba(0,0,0,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .cert-seal-emoji { font-size: 1.9rem; }
-    .cert-seal-text { font-size: 0.48rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); font-weight: 700; }
-    .cert-seal-label { font-size: 0.55rem; letter-spacing: 0.08em; color: var(--ink-light); text-transform: uppercase; }
-
     .cert-date-block { text-align: center; }
     .cert-date-label { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 4px; }
     .cert-date-value { font-family: var(--font-display); font-size: 0.9rem; color: var(--ink); font-weight: 600; }
@@ -627,6 +604,12 @@
       transition: transform 0.5s;
     }
     .gallery-cell:hover img { transform: scale(1.06); }
+
+    /* Per-photo crop corrections */
+    /* IMG_7437_2 (index 10) — hide left armpit, shift frame right */
+    #gallery-grid .gallery-cell[data-index="10"] img { object-position: 80% center; }
+    /* IMG_7453_2 (index 11) — hide bottom armpit, shift frame up */
+    #gallery-grid .gallery-cell[data-index="11"] img { object-position: center 5%; }
 
     .gallery-placeholder {
       width: 100%;
@@ -907,19 +890,6 @@
       .photo-interlude-cell:nth-child(even) { margin-top: 18px; }
     }
 
-    /* ─── Certificate seal image ───────────────────────────────────────────── */
-    .cert-seal-img {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      object-fit: contain;
-      border: 3px solid var(--gold);
-      box-shadow: 0 0 0 2px rgba(200,168,75,0.18), inset 0 0 20px rgba(0,0,0,0.3);
-      background: var(--cream);
-      padding: 3px;
-      display: block;
-    }
-
     /* ─── Scroll Narrative ──────────────────────────────────────────────────── */
     .scroll-narrative {
       position: relative;
@@ -1021,7 +991,7 @@
         order: 2;
         transform: translateX(36px);
       }
-      .narrative-chapter:nth-child(even) .narrative-chapter.visible .narrative-image-wrap {
+      .narrative-chapter:nth-child(even).visible .narrative-image-wrap {
         transform: none;
       }
       .narrative-chapter:nth-child(even) .narrative-text-wrap {
@@ -1107,9 +1077,8 @@
       .inner { padding: 64px 20px; }
       #certificate { padding: 44px 28px 40px; }
       .cert-bottom { flex-direction: column; gap: 28px; align-items: center; }
-      .cert-sig-block { order: 2; }
-      .cert-date-block { order: 3; }
-      .cert-seal { order: 1; }
+      .cert-sig-block { order: 1; }
+      .cert-date-block { order: 2; }
       .dedication-envelope { padding: 40px 24px; }
       .music-btn { bottom: 20px; right: 20px; }
     }
@@ -1231,10 +1200,6 @@
             <div class="cert-sig-caption">Presented by Santa Clara County Parks &amp; ur lover (aka veeksha)</div>
           </div>
 
-          <div class="cert-seal">
-            <img src="photos/santa clara county parks seal.png" alt="Santa Clara County Parks Official Seal" class="cert-seal-img" onerror="this.parentElement.style.display='none'">
-          </div>
-
           <div class="cert-date-block">
             <p class="cert-date-label">Date</p>
             <p class="cert-date-value">April 25, 2026</p>
@@ -1257,30 +1222,62 @@
   </div>
 </section>
 
-<!-- ══════════════════════ DEDICATION ═══════════════════════════════════════ -->
-<section class="dedication-section" id="dedication-section">
-  <div class="inner" style="text-align:center;">
-    <p class="section-eyebrow fade-in-up">✦ A Private Message ✦</p>
-    <h2 class="section-heading fade-in-up">A Dedication, Just for You</h2>
+<!-- ══════════════════════ SCROLL NARRATIVE ══════════════════════════════════ -->
+<section class="scroll-narrative" id="scroll-narrative">
 
-    <div class="dedication-envelope fade-in-up">
-      <div class="dedication-icon">💌</div>
-      <p class="dedication-lead">This one's personal. Open when ready.</p>
-      <button class="reveal-btn" id="reveal-btn">Reveal dedication →</button>
-
-      <p class="dedication-message" id="dedication-text">
-        This was always going to be hard to put into words. But here it is:
-        I am so genuinely, ridiculously lucky to know you. Not just today —
-        every single day. You are one of the good ones, Matt, and I hope you
-        know how rare and wonderful that is. I love you so much. 💛
-      </p>
-      <p class="dedication-from" id="dedication-from">— ur lover aka veeksha &lt;3</p>
-    </div>
-    <div class="chapter-cta fade-in-up">
-      <a href="#why-section" class="chapter-next-link">Why Matt is one of a kind</a>
+  <!-- 1 / 4 ─────────────────────────────────────────────────────────────── -->
+  <div class="narrative-chapter" id="narrative-1">
+    <div class="narrative-inner">
+      <div class="narrative-image-wrap">
+        <img src="photos/IMG_7453_2.jpg" alt="Matt" class="narrative-img" loading="lazy" style="object-position: center 5%;">
+      </div>
+      <div class="narrative-text-wrap">
+        <span class="narrative-counter">1 / 4</span>
+        <p class="narrative-quote">"For the sweetest boy who shows up with his whole heart, every single time."</p>
+      </div>
     </div>
   </div>
+
+  <!-- 2 / 4 ─────────────────────────────────────────────────────────────── -->
+  <div class="narrative-chapter" id="narrative-2">
+    <div class="narrative-inner">
+      <div class="narrative-image-wrap">
+        <img src="photos/IMG_7415.jpg" alt="Matt" class="narrative-img" loading="lazy">
+      </div>
+      <div class="narrative-text-wrap">
+        <span class="narrative-counter">2 / 4</span>
+        <p class="narrative-quote">"I am so genuinely, ridiculously lucky to know you. Not just today, every single day."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 / 4 ─────────────────────────────────────────────────────────────── -->
+  <div class="narrative-chapter" id="narrative-3">
+    <div class="narrative-inner">
+      <div class="narrative-image-wrap">
+        <img src="photos/IMG_7687.jpg" alt="Matt" class="narrative-img" loading="lazy">
+      </div>
+      <div class="narrative-text-wrap">
+        <span class="narrative-counter">3 / 4</span>
+        <p class="narrative-quote">"You are the best, Matt, and I hope you know how rare and wonderful you are."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 / 4 ─────────────────────────────────────────────────────────────── -->
+  <div class="narrative-chapter narrative-chapter-closing" id="narrative-4">
+    <div class="narrative-inner-closing">
+      <span class="narrative-closing-heart">❤️</span>
+      <span class="narrative-counter-center">4 / 4</span>
+      <p class="narrative-quote-closing">"I love you so much. ❤️"</p>
+    </div>
+  </div>
+
 </section>
+
+<div class="chapter-cta fade-in-up" style="position:relative;z-index:1;background:var(--navy-deep);">
+  <a href="#why-section" class="chapter-next-link">Why Matt is one of a kind</a>
+</div>
 
 <!-- ══════════════════════ PHOTO INTERLUDE 1 ════════════════════════════════ -->
 <div class="photo-interlude" id="photo-interlude-1">
@@ -1305,16 +1302,12 @@
   <div class="inner">
     <p class="section-eyebrow fade-in-up">✦ The Evidence ✦</p>
     <h2 class="section-heading fade-in-up">Why Matt Is One of a Kind</h2>
-    <p class="section-sub fade-in-up">
-      In case anyone needed a reminder. Edit these anytime in the HTML.
-    </p>
-
     <div class="why-grid">
       <div class="why-card fade-in-up">
         <span class="why-icon">🌅</span>
         <p class="why-title">First to Arrive, Last to Leave</p>
         <p class="why-body">
-          Reliability isn't just a trait — it's how Matt shows love. When there's work to be done,
+          Reliability isn't just a trait, it's how Matt shows love. When there's work to be done,
           he's already there. No announcement, no fanfare, just presence.
         </p>
       </div>
@@ -1333,7 +1326,7 @@
         <p class="why-title">Gives Everything He's Got</p>
         <p class="why-body">
           There's no such thing as half-measures with Matt. Whatever he takes on,
-          he shows up fully — enthusiastic, committed, and genuinely invested.
+          he shows up fully, enthusiastic, committed, and genuinely invested.
         </p>
       </div>
 
@@ -1342,7 +1335,7 @@
         <p class="why-title">That Irresistible Old-Fashioned Charm</p>
         <p class="why-body">
           In a world that moves too fast, Matt's warmth and grace feel like a refuge.
-          He wins people over effortlessly — not because he tries to, but because he's just that good.
+          He wins people over effortlessly, not because he tries to, but because he's just that good.
         </p>
       </div>
 
@@ -1431,8 +1424,8 @@ const PHOTOS = [
   "photos/IMG_4918.jpg",
   "photos/IMG_7415.jpg",
   "photos/IMG_7427.jpg",
-  "photos/IMG_7437.jpg",
-  "photos/IMG_7454.jpg",
+  "photos/IMG_7437_2.jpg",
+  "photos/IMG_7453_2.jpg",
   "photos/IMG_7799.jpg",
 ];
 
@@ -1580,22 +1573,17 @@ document.getElementById('celebrate-btn').addEventListener('click', function () {
   });
 });
 
-// ─── Dedication reveal ─────────────────────────────────────────────────────
-document.getElementById('reveal-btn').addEventListener('click', function () {
-  this.classList.add('hidden');
-  document.getElementById('dedication-text').classList.add('revealed');
-  document.getElementById('dedication-from').classList.add('revealed');
-
-  // Small burst of hearts/confetti
-  confetti({
-    particleCount: 50,
-    spread: 70,
-    colors: ['#c8a84b', '#e5cc7a', '#f6f1e4', '#ff9eb5'],
-    startVelocity: 30,
-    gravity: 1,
-    origin: { y: 0.6 },
+// ─── Scroll narrative reveal ───────────────────────────────────────────────
+const narrativeObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      narrativeObserver.unobserve(e.target);
+    }
   });
-});
+}, { threshold: 0.22 });
+
+document.querySelectorAll('.narrative-chapter').forEach(el => narrativeObserver.observe(el));
 
 // ─── Certificate download ──────────────────────────────────────────────────
 document.getElementById('download-btn').addEventListener('click', async function () {
